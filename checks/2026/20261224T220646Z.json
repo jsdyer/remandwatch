@@ -1,0 +1,10 @@
+{
+  "checked_at": "2026-12-24T22:06:48+00:00",
+  "started_at": "2026-12-24T22:06:46+00:00",
+  "source_scope": "Statistics Canada and Manitoba Justice publish custody counts with different coverage and reporting periods.",
+  "programs": [
+    "refresh.py",
+    "manitoba.py"
+  ],
+  "sha256": "69930188a3d91648ab19dad63a0091a4295ea82bb3708ef4606be84d5d6045fa"
+}

@@ -1,0 +1,16 @@
+{
+  "captured_utc": "2026-12-24T22:06:48+00:00",
+  "edition": "d718cf9cde6c0d70",
+  "sources": {
+    "quarterly": {
+      "url": "https://www.gov.mb.ca/justice/cjsm/pubs/adult_remand-quarterly.pdf",
+      "sha256": "5c93fd9f78a892896324ae6f87f213389eb314a5d4be24ac814e90e3fd766c42",
+      "rows": 13
+    },
+    "annual": {
+      "url": "https://www.gov.mb.ca/justice/cjsm/pubs/adult_remand-annual.pdf",
+      "sha256": "7600f27f300e937df4b674547498197ece40be5bf1ef7c2a7a6c2e6580dca620",
+      "rows": 8
+    }
+  }
+}
