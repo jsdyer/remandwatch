@@ -1,0 +1,9 @@
+{
+  "programs": [
+    "refresh.py",
+    "manitoba.py"
+  ],
+  "scope": "Statistics Canada and Manitoba Justice publish custody counts with different coverage and reporting periods.",
+  "selector": "period",
+  "source": "https://www.gov.mb.ca/justice/cjsm/pubs/adult_remand-quarterly.pdf"
+}

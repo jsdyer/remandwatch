@@ -1,0 +1,83 @@
+﻿"Cube Title","Product Id","CANSIM Id",URL,"Cube Notes","Archive Status",Frequency,"Start Reference Period","End Reference Period","Total number of dimensions"
+"Monthly average counts of adults in federal and provincial/territorial custody","35100175",,"https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=3510017501",1,"CURRENT - a cube available to the public and that is current","Monthly","2020-03-01","2024-03-01","3",
+
+"Dimension ID","Dimension name","Dimension Notes","Dimension Definitions"
+"1","Geography",,""
+"2","Custodial supervision",,""
+"3","Sex",,""
+
+"Dimension ID","Member Name","Classification Code","Member ID","Parent Member ID",Terminated,"Member Notes","Member Definitions"
+"1","Newfoundland and Labrador","[10]","4","3","",3;17,
+"1","Prince Edward Island","[11]","5","3","",22,
+"1","Nova Scotia","[12]","6","3","",4,
+"1","New Brunswick","[13]","7","3","",5,
+"1","Quebec","[24]","8","3","",19,
+"1","Ontario","[35]","9","3","",18,
+"1","Manitoba","[46]","10","3","",,
+"1","Saskatchewan","[47]","11","3","",6,
+"1","Alberta","[48]","12","3","",23,
+"1","British Columbia","[59]","13","3","",,
+"1","Yukon","[60]","14","3","",7,
+"1","Northwest Territories","[61]","15","3","",,
+"1","Nunavut","[62]","16","3","",20,
+"1","Canada, total","[11124]","1","","",13;16;17;18;21,
+"1","Federal jurisdiction","","2","","",12;14;15;16;21,
+"1","Provinces and territories","","3","","",2;17;18,
+"2","Remand, actual-in count","","2","1","",10,
+"2","Sentenced custody, actual-in count","","3","1","",11,
+"2","Other statuses, actual-in count","","4","1","",3;9;19,
+"2","Total actual-in count","","1","","",8;17;18,
+"3","Males","","2","1","",,
+"3","Females","","3","1","",,
+"3","Sex unknown","","4","1","",,
+"3","Total, sex","","1","","",15,
+
+Symbol Legend
+Description,Symbol
+"not available for a specific reference period","..",
+"less than the limit of detection","<LOD",
+"value rounded to 0 (zero) where there is a meaningful distinction between true zero and the value that was rounded","0s",
+"data quality: excellent","A",
+"data quality: very good","B",
+"data quality: good","C",
+"data quality: acceptable","D",
+"use with caution","E",
+"too unreliable to be published","F",
+"not applicable","...",
+"preliminary","p",
+"revised","r",
+"suppressed to meet the confidentiality requirements of the Statistics Act","x",
+"terminated","t",
+
+"Survey Code","Survey Name"
+"3313","Corrections Key Indicator Report for Adults and Youth"
+
+"Subject Code","Subject Name"
+"35","Crime and justice"
+
+"Note ID",Note
+1,"This product is based on data from the Canadian Centre for Justice and Community Safety Statistics (CCJCSS) Corrections Key Indicator Report (KIR) for Adults and the Canadian Correctional Services Survey (CCSS), Statistics Canada. Due to rounding, figures may not add to totals and may not match counts previously published elsewhere. These data are administrative data. The KIR collects data from all adult correctional service programs in Canada that provide an average daily count of persons in federal and provincial and territorial custody, for each month of the year. To do this, correctional services generally take a count of persons in custody every day and it is averaged over the number of days in that month. At the federal level, the monthly numbers represent the counts at the mid-point of each month as reported by Correctional Service Canada (CSC) and include persons in custody on temporary absence. March 2020 was chosen as the starting point for this table since the COVID-19 pandemic was declared in Canada in mid-March 2020. There may be differences in jurisdictional operations, custodial populations and implementation of measures to address COVID-19 among correctional services programs resulting in differences in the relative changes in custodial populations. Caution should be used in making any jurisdictional comparisons."
+2,"Data represent the total for all reporting provinces and territories. Data for July 2021 to December 2021 are not available for Newfoundland and Labrador; therefore the provincial/territorial total excludes Newfoundland and Labrador from July 2021 to December 2021."
+3,"Other temporary detention counts began to be reported in May 2020 in Newfoundland and Labrador. Previously, they were included in the Sentenced custody counts. Data for July 2021 to March 2022 are not available for Newfoundland and Labrador."
+4,"Prior to 2023/2024, Nova Scotia custody counts are based on the average month-end counts and sentenced counts may include dual status inmates being held in remand and serving a custodial sentence. Beginning in 2023/2024, Nova Scotia average daily counts were compiled from a new source, the Canadian Correctional Services Survey. Some changes from previous years may be due to this transition and the methodological differences between sources. Caution should be used when making comparisons to previous years."
+5,"New Brunswick remand counts include persons being held in custody while awaiting a Remand Warrant of Committal."
+6,"Some year-over-year changes in counts by legal status may be due to changes in definitions or data collection methods over time. Of note, in 2017/2018, 2018/2019 and 2022/2023 moving forward, Saskatchewan average daily counts are compiled from the Canadian Correctional Services Survey (CCSS), which includes dual status inmates being held in remand and serving a custodial sentence in the remand counts rather than sentenced counts. In other years, dual status inmates were included in sentenced counts. On-register but not in custody counts are not available since 2016/2017."
+7,"In Yukon, other temporary detention counts, if they are reported, may also be included in total remand counts."
+8,"For the federal jurisdiction, actual-in counts include federal and provincial or territorial offenders in a federal facility and those temporarily detained in a federal facility, as well as persons in custody on temporary absence. For the provinces and territories, the total actual-in count represents persons held in custody under sentence, remand or who are otherwise legally required to be there and who are present at the time the count is taken."
+9,"Other statuses include offenders who are being held in provincial or territorial correctional institutions for lock-ups, parole violations or suspensions, immigration holds, and those who are temporarily detained without warrants of any type, unless stated otherwise."
+10,"Remand includes all inmates held on a Remand Warrant of Committal only, and inmates held on both a Remand Warrant of Committal and a Provincial or Territorial Warrant of Committal unless stated otherwise."
+11,"Sentenced counts include all inmates held on a Provincial or Territorial Warrant of Committal only, and inmates held on both a Provincial or Territorial Warrant of Committal and on an Other Temporary Detention and may include federal sentenced offenders in a provincial or territorial facility, unless stated otherwise."
+12,"Federal jurisdiction values represent the total of the five regions reported by Correctional Service Canada (Atlantic, Quebec, Ontario, Prairies and Pacific)."
+13,"The Canada total includes the federal jurisdiction as well as all the provinces and territories. For the federal jurisdiction, actual-in counts include federal and provincial or territorial offenders in a federal facility and those temporarily detained in a federal facility, as well as persons in custody on temporary absence. For the provinces and territories, the total actual-in count represents persons held in custody under sentence, remand or who are otherwise legally required to be there and who are present at the time the count is taken.  The breakdown by custodial legal hold status is available at the provincial or territorial level. Data for July 2021 to March 2023 are not available for Newfoundland and Labrador; therefore the Canada total excludes Newfoundland and Labrador from July 2021 to March 2023."
+14,"Actual-in counts include federal and provincial or territorial offenders in a federal facility and those temporarily detained in a federal facility. At the federal level, the monthly numbers represent the counts at the mid-point of each month as reported by Correctional Service Canada (CSC) and include persons in custody on temporary absence."
+15,"Prior to March 2020, data on the sex of the federal custodial population were not collected as part of the Key Indicator Report (KIR) administered to Correctional Service Canada and are therefore not available."
+16,"With a previous release on December 14, 2021, data from March 2020 to December 2020 were revised for Correctional Service Canada, therefore figures for the federal jurisdiction and the Canada total from March to December 2020 were revised and may not match figures previously published elsewhere."
+17,"With a previous release on December 14, 2021, data from April to June 2020 for sentenced custody and other temporary detention were revised for Newfoundland and Labrador, therefore figures for the provincial and territorial total and the Canada total from April to June 2020 were revised and may not match figures previously published elsewhere."
+18,"In 2021/2022, counts for 2020/2021 and April to December 2021 for remand, sentenced custody and other temporary detention were revised for Ontario, therefore figures for the provincial and territorial totals and the Canada totals for these periods are revised and may not match figures previously published. Beginning in 2023/2024, Ontario average daily counts were compiled from a new source, the Canadian Correctional Services Survey. Some changes from previous years may be due to this transition and the methodological differences between sources. Caution should be used when making comparisons to previous years."
+19,"In Quebec, as of July 2021, counts for other temporary detention are no longer counted separately as a result of a change in their methodology."
+20,"Custodial supervision counts for April to December 2021 were revised for Nunavut, therefore figures for the provincial and territorial totals and the Canada totals for that period are revised and may not match figures previously published."
+21,"Monthly counts for the federal jurisdiction and the Canada total are not available beginning in 2023/2024."
+22,"Beginning in 2023/2024, Prince Edward Island average daily counts were compiled from a new source, the Canadian Correctional Services Survey. Some changes from previous years may be due to this transition and the methodological differences between sources. Caution should be used when making comparisons to previous years."
+23,"Beginning in 2023/2024, Alberta average daily counts were compiled from a new source, the Canadian Correctional Services Survey. Some changes from previous years may be due to this transition and the methodological differences between sources. Caution should be used when making comparisons to previous years."
+
+"Correction ID","Correction Date","Correction Note"

@@ -1,0 +1,22 @@
+{
+  "captured_utc": "2026-12-24T20:37:21+00:00",
+  "sha256": "17d64d4e5c8761cde824ee1672fa3258685fbb14abe1b0b7035c98e2718f2833",
+  "sources": {
+    "35100154": {
+      "url": "https://www150.statcan.gc.ca/n1/tbl/csv/35100154-eng.zip",
+      "sha256": "8bd729ab472cdf1e081ce2b8300321ba826d7077988bbaa065726b99d1e21ced",
+      "count": 2537,
+      "first": "1978/1979",
+      "last": "2023/2024",
+      "missing": 363
+    },
+    "35100175": {
+      "url": "https://www150.statcan.gc.ca/n1/tbl/csv/35100175-eng.zip",
+      "sha256": "174d25fa6d291584028fe9c0de3c72c1aa03ddc30c4318e6c1ccfec700518b8f",
+      "count": 3136,
+      "first": "2020-03",
+      "last": "2024-03",
+      "missing": 402
+    }
+  }
+}

@@ -1,40 +1,96 @@
 <!doctype html>
-<html lang="en-CA" data-theme="forest">
+<html lang="en-CA">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="{{DESCRIPTION}}">
-  <title>{{TITLE}} · CoolCode</title>
+  <meta name="description" content="Compare adult remand counts and shares of custody in Canadian provinces and territories. Explore historical trends and Manitoba’s separate quarterly figures.">
+  <title>How many people in provincial jails are on remand? · Remand Watch</title>
   <link rel="stylesheet" href="./style.css">
-  <script type="module" src="./app.mjs"></script>
-  {{VISIT_COUNTER}}
+  <script defer src="./data.js"></script>
+  <script defer src="./app.js"></script>
 </head>
-<body data-tool-id="{{TOOL_ID}}">
+<body data-tool-id="remandwatch">
   <a class="skip" href="#main">Skip to content</a>
-  <header><a href="https://coolcode.ca/">← CoolCode.ca</a><a href="{{SOURCE_URL}}">Source &amp; instructions ↗</a></header>
+  <header><a href="https://coolcode.ca/">← CoolCode.ca</a><a href="#sources">Sources &amp; data ↓</a></header>
   <main id="main">
-    <h1>{{TITLE}}</h1>
-    <p class="intro">{{DESCRIPTION}}</p>
-    {{COMMITMENTS}}
-    <section aria-labelledby="example-title">
-      <h2 id="example-title">Remove duplicate lines</h2>
-      <p>Edit the city names or paste your own list, one item per line. The first copy of each line keeps its place.</p>
-      <p id="status" role="status" aria-live="polite">3 unique lines. 1 duplicate removed.</p>
-      <div class="panels">
-        <div><label for="input">Original lines</label><textarea id="input" rows="5" maxlength="100000" spellcheck="false" placeholder="Paste one item per line">Halifax
-Langley
-Halifax
-Vancouver</textarea></div>
-        <div><label for="output">Cleaned lines</label><textarea id="output" rows="5" readonly spellcheck="false">Halifax
-Langley
-Vancouver</textarea></div>
+    <div class="intro">
+      <span class="kicker">Canada &nbsp; / &nbsp; Justice</span>
+      <h1>Remand Watch</h1>
+      <p>People on remand are held in custody while they await trial or sentencing. How much of the adult jail population does that represent where you live?</p>
+      <p class="commitments">No account · No tracking · Official sources</p>
+    </div>
+    <section aria-labelledby="main-question">
+      <div class="line"><h2 id="main-question">Out of every 100 adults in custody</h2><a href="#local">See Manitoba’s updates ↓</a></div>
+      <div class="switches">
+        <label>Province or territory<select id="area"></select></label>
+        <label>Series<select id="freq"><option value="fiscal_year">Fiscal year</option><option value="monthly">Month</option></select></label>
+        <label>Period<select id="period"></select></label>
       </div>
-      <div class="actions"><button id="sample" type="button">Restore example</button><button id="clear" type="button">Clear</button><button id="copy" type="button" hidden>Copy result</button></div>
-      <noscript><p>This tool needs JavaScript to process your text. The source is available above.</p></noscript>
+      <div class="split hero">
+        <div role="status" id="result"></div>
+        <div>
+          <div id="dots" aria-hidden="true"></div>
+          <div id="dotkey" class="note"></div>
+        </div>
+      </div>
+      <p class="note" id="warning"></p>
+      <div class="actions"><button id="share" type="button">Copy link to this view</button><span id="copied" role="status"></span></div>
+      <p class="source"><a id="statlink">Statistics Canada</a><span id="asof"></span></p>
+      <noscript>Enable JavaScript to compare the data here or use the original sources below.</noscript>
+    </section>
+    <section id="trend" aria-labelledby="trend-heading">
+      <span class="kicker">01 &nbsp; / &nbsp; Change over time</span>
+      <h2 id="trend-heading">When did the balance shift?</h2>
+      <div class="switches">
+        <label>Measure<select id="metric"><option value="share">Share on remand</option><option value="count">Average on remand</option><option value="total">Average in custody</option></select></label>
+        <label>Compare with<select id="baseline"></select></label>
+      </div>
+      <p class="fact" id="delta"></p>
+      <div class="line note"><span id="chart-label"></span><span id="scale"></span></div>
+      <div id="columns" aria-hidden="true"></div>
+      <label for="slide" class="note">Move through the series</label><input id="slide" type="range" min="0" max="1">
+      <div class="line note" id="bounds"></div>
+      <p class="note">The highlighted column marks the selected period. A dash at the base indicates an unavailable observation. Fiscal years run from April through March.</p>
+      <details><summary>Show the full series as a table</summary><div class="scroller" role="region" aria-label="Period table" tabindex="0" id="trendTable"></div></details>
+    </section>
+    <section aria-labelledby="regions-heading">
+      <span class="kicker">02 &nbsp; / &nbsp; Across Canada</span>
+      <h2 id="regions-heading">How does your province compare?</h2>
+      <p id="period-note"></p>
+      <p class="note">Choose a place to see its history. Coverage, custody practices and counting methods differ across Canada. Large counts can reflect population size.</p>
+      <div class="scroller" tabindex="0" role="region" aria-label="Provincial and territorial comparisons" id="regionTable"></div>
+    </section>
+    <section id="local" aria-labelledby="mbheading">
+      <span class="kicker">03 &nbsp; / &nbsp; Provincial update</span>
+      <h2 id="mbheading">A closer look at Manitoba</h2>
+      <p>Manitoba Justice publishes its own rolling figures. Follow the same quarter each year to avoid comparing different seasons. Keep youth and adults separate.</p>
+      <div class="switches">
+        <label>Population<select id="group"><option value="adult">Adults</option><option value="youth">Youth</option></select></label>
+        <label>Compare<select id="season"><option value="Q1">Apr–Jun · Q1</option><option value="Q2">Jul–Sep · Q2</option><option value="Q3">Oct–Dec · Q3</option><option value="Q4">Jan–Mar · Q4</option><option value="all">All quarters</option><option value="annual">Fiscal years</option></select></label>
+      </div>
+      <p id="mbresult" class="callout" role="status"></p>
+      <div id="mbdata" class="scroller" role="region" aria-label="Manitoba history" tabindex="0"></div>
+      <p class="note">These are Manitoba’s own rounded percentages. The federal <a href="https://justice.canada.ca/eng/csj-sjc/pl/c14/index.html">bail reforms took effect July 15, 2026</a>. The April–June 2026 quarter ended before the change. This series alone cannot establish what caused a change.</p>
+      <p class="source"><a id="mbsource">Manitoba Justice (PDF)</a><span id="mbchecked"></span></p>
+    </section>
+    <section id="sources" class="sources" aria-labelledby="sources-heading">
+      <h2 id="sources-heading">What does a count mean?</h2>
+      <p>Imagine that one person stays ten days and another stays two. On each day a person is present, they contribute to that day’s count. A daily average tells us about occupancy. It cannot tell us how many different people entered jail, how often bail was denied or how many people were convicted.</p>
+      <p>We divide the average on remand by the total average physically in custody in the same period and jurisdiction. That total includes people serving sentences and those held under other legal arrangements. The combined figure covers reporting provinces and territories. Federal facilities are excluded.</p>
+      <details><summary>Rounding, coverage and changing methods</summary>
+        <p>Statistics Canada calls this the “actual-in” count. Counts may include people with more than one legal status, classified differently by jurisdiction and year. Displayed averages retain published precision where relevant. Rounding can keep the detail from adding up exactly. Percentages use unrounded calculations on the published numbers, and the dot chart rounds once to the nearest whole percent.</p>
+        <p>Early estimates and changes in record systems affect comparability. The creation of Nunavut changed northern boundaries in 1999. Some Newfoundland and Labrador monthly figures are missing from July 2021 through March 2023. Prince Edward Island, Nova Scotia, Ontario and Alberta changed sources for 2023/24. Read the notes linked below before comparing periods.</p>
+        <p>The Manitoba tables preserve earlier quarters when they disappear from the provincial page and use the latest saved version of each observation. The Manitoba and Statistics Canada series have separate methods.</p>
+      </details>
+      <ul>
+        <li>Statistics Canada · <a href="https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=3510015401">Annual averages 35-10-0154-01</a> and <a href="https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=3510017501">monthly averages 35-10-0175-01</a> for all sexes</li>
+        <li><a href="https://www.gov.mb.ca/justice/cjsm/remand.html">Manitoba Justice quarterly and annual reports</a></li>
+        <li><a id="csv">Download the Statistics Canada extract (CSV)</a> · <a href="https://github.com/jsdyer/remandwatch">All saved editions, source notes and code</a></li>
+      </ul>
+      <p class="note">Adapted from Statistics Canada under the <a href="https://www.statcan.gc.ca/en/reference/licence">Statistics Canada Open Licence</a> and from Manitoba Justice. Independent analysis with no government endorsement. Your selections stay in this tab unless you share the link.</p>
     </section>
     <!-- common-use-links -->
-    <aside aria-label="Privacy"><strong>Stays on your device.</strong> The browser processes your text in this tab. Reloading clears it.</aside>
   </main>
-  <footer>Part of <a href="https://coolcode.ca/">the CoolCode collection</a>. {{ISSUE_LINK}}</footer>
+  <footer><span>By Jeffrey Dyer · <a href="https://coolcode.ca/">CoolCode.ca</a></span><a href="https://coolcode.ca/courtclock/">Explore court case duration → Court Clock</a></footer>
 </body>
 </html>

@@ -1,16 +1,26 @@
 {
-  "id": "coolcode-tool-template",
-  "title": "CoolCode Tool Starter",
-  "description": "A browser-only example that trims lines and removes exact duplicates.",
-  "category": "security",
-  "tags": ["text", "lines", "duplicates"],
-  "icon": "scan-search",
-  "url": "/coolcode-tool-template/",
-  "source": "https://github.com/jsdyer/coolcode-tool-template",
+  "id": "remandwatch",
+  "title": "Remand Watch",
+  "description": "How many people in custody are still waiting for a court outcome? Compare adult remand averages across Canada and follow Manitoba’s quarterly reports.",
+  "category": "explorers",
+  "tags": [
+    "remand",
+    "bail",
+    "Manitoba",
+    "prison",
+    "custody",
+    "corrections",
+    "detention",
+    "justice"
+  ],
+  "icon": "gavel",
+  "url": "/remandwatch/",
+  "source": "https://github.com/jsdyer/remandwatch",
   "hosting": "project",
   "access": "browser",
   "data_info": {
-    "mode": "local",
-    "detail": "The browser reads the text you paste and compares its lines."
+    "mode": "snapshot",
+    "detail": "Statistics Canada and Manitoba Justice publish custody counts with different coverage and reporting periods.",
+    "cadence": "Weekly source checks"
   }
 }

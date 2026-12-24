@@ -1,0 +1,16 @@
+{
+  "captured_utc": "2026-12-24T21:55:34+00:00",
+  "sha256": "93585d5b6244b144b45316e1884ca4c4e552827da4507c649701d6a7a450c6fd",
+  "sources": {
+    "quarterly": {
+      "url": "https://www.gov.mb.ca/justice/cjsm/pubs/youth_remand-quarterly.pdf",
+      "sha256": "4fe8ef14ae0d3a1d3fd11f420174c53d100820d652ed04396a9363648355be68",
+      "rows": 13
+    },
+    "annual": {
+      "url": "https://www.gov.mb.ca/justice/cjsm/pubs/youth_remand-annual.pdf",
+      "sha256": "0194a3d91c566e5bfb58b086383793ac192d59e7cfadb1b6b9b9cf0a7c9f8b13",
+      "rows": 8
+    }
+  }
+}
